@@ -1,0 +1,182 @@
+{
+  "info": {
+    "name": "Session12_Bai2 - Course API",
+    "description": "Kiem thu CRUD API quan ly khoa hoc (Course). Base URL: http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET All Courses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"]
+        },
+        "description": "Lay danh sach tat ca khoa hoc. Console hien thi INFO log."
+      }
+    },
+    {
+      "name": "2. POST Create Course 1 (Java)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Java Spring Boot\",\n  \"instructor\": \"Nguyen Van A\",\n  \"durationHours\": 40,\n  \"fee\": 2500000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"]
+        },
+        "description": "Tao moi khoa hoc. Console hien thi INFO log khi tao thanh cong."
+      }
+    },
+    {
+      "name": "3. POST Create Course 2 (ReactJS)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"ReactJS Co Ban\",\n  \"instructor\": \"Tran Thi B\",\n  \"durationHours\": 30,\n  \"fee\": 1800000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"]
+        },
+        "description": "Tao khoa hoc thu hai."
+      }
+    },
+    {
+      "name": "4. GET Course By ID (id=1, ton tai)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "1"]
+        },
+        "description": "Lay khoa hoc theo ID ton tai. Console hien thi INFO log."
+      }
+    },
+    {
+      "name": "5. GET Course By ID (id=999, KHONG ton tai - kiem tra WARN)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "999"]
+        },
+        "description": "Lay khoa hoc theo ID khong ton tai. Console hien thi WARN log tu CourseService."
+      }
+    },
+    {
+      "name": "6. PUT Update Course (id=1)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Java Spring Boot Nang Cao\",\n  \"instructor\": \"Nguyen Van A\",\n  \"durationHours\": 60,\n  \"fee\": 3500000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "1"]
+        },
+        "description": "Cap nhat khoa hoc. Console hien thi INFO log khi cap nhat thanh cong."
+      }
+    },
+    {
+      "name": "7. PUT Update Course (id=999, KHONG ton tai - kiem tra WARN)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseName\": \"Test Update\",\n  \"instructor\": \"Test\",\n  \"durationHours\": 10,\n  \"fee\": 100000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "999"]
+        },
+        "description": "Cap nhat khoa hoc khong ton tai. Console hien thi WARN log tu CourseService."
+      }
+    },
+    {
+      "name": "8. DELETE Course (id=2)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/2",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "2"]
+        },
+        "description": "Xoa khoa hoc ton tai."
+      }
+    },
+    {
+      "name": "9. DELETE Course (id=999, KHONG ton tai - kiem tra WARN)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses", "999"]
+        },
+        "description": "Xoa khoa hoc khong ton tai. Console hien thi WARN log tu CourseService."
+      }
+    },
+    {
+      "name": "10. GET All Courses (sau khi thao tac)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "courses"]
+        },
+        "description": "Kiem tra lai danh sach sau khi da tao, cap nhat, xoa."
+      }
+    }
+  ]
+}
